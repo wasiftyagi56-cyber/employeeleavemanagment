@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block 'title' %}
+Apply leave | ELMS
+{% endblock %}
+
+{% block 'content' %}
+<!-- ========== title-wrapper start ========== -->
+<div class="title-wrapper pt-30">
+  <div class="row align-items-center">
+    <div class="col-md-6">
+      <div class="title">
+        <h2>Apply leave</h2>
+      </div>
+    </div>
+    <!-- end col -->
+    <div class="col-md-6">
+      <div class="breadcrumb-wrapper">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+              <a href="#0">Dashboard</a>
+            </li>
+            <li class="breadcrumb-item" aria-current="page">
+              Employees
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">
+              Add new
+            </li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+    <!-- end col -->
+  </div>
+  <!-- end row -->
+</div>
+<!-- ========== title-wrapper end ========== -->
+
+<!-- ========== tables-wrapper start ========== -->
+<div class="tables-wrapper">
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="card-style mb-30">
+        <a href="/employee_dashboard">
+          <button class="main-btn primary-btn btn-hover">
+            <i class="lni lni-chevron-left"></i> Back to Dashboard
+          </button>
+        </a>
+        <div class="table-wrapper table-responsive my-4">
+          <form action="" method="post">
+            {% csrf_token %}
+            <div class="row">
+              <div class="col-lg-6">
+                <div class="input-style-1">
+                  <label>Start Date</label>
+                  <input type="date" placeholder="Start Date" name="start_date" />
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="input-style-1">
+                  <label>End Date</label>
+                  <input type="date" placeholder="End Date" name="end_date" />
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-lg-6">
+                <div class="input-style-1">
+                  <label>No. of Leaves</label>
+                  <input type="number" placeholder="No. of Leaves" name="leaves_num"/>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="select-style-1">
+                  <label>Leave Type</label>
+                  <div class="select-position">
+                    <select name="leave_type">
+                      <option value="">Select Leave type</option>
+                      <option value="Casual leave">Casual leave</option>
+                      <option value="Paid leave">Paid leave</option>
+                      <option value="Sick leave">Sick leave</option>
+                      <option value="Floater leave">Floater leave</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="row">
+              <div class="col-lg-12">
+                <div class="input-style-1">
+                  <label>Add note: </label>
+                  <textarea placeholder="Reason for the leaves..." rows="5" name="note"></textarea>
+                </div>
+              </div>
+            </div>
+            <input class="main-btn btn-hover" type="submit" value="Apply">
+          </form>
+        </div>
+      </div>
+      <!-- end card -->
+    </div>
+    <!-- end col -->
+  </div>
+  <!-- end row -->
+
+  <!-- end row -->
+</div>
+<!-- ========== tables-wrapper end ========== -->
+{% endblock %}

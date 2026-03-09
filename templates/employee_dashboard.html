@@ -1,0 +1,217 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block 'title' %}
+Employee Dashboard | ELMS
+{% endblock %}
+
+{% block 'content' %}
+<!-- ========== title-wrapper start ========== -->
+<div class="title-wrapper pt-30">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <div class="title">
+                <h2>Welcome, {{ request.user.first_name }} {{ request.user.last_name }}!</h2>
+            </div>
+        </div>
+        <!-- end col -->
+        <div class="col-md-6">
+            <div class="breadcrumb-wrapper">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="#0">Dashboard</a>
+                        </li>
+                        <li class="breadcrumb-item" aria-current="page">
+                            Employees
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+        <!-- end col -->
+    </div>
+    <!-- end row -->
+</div>
+<!-- ========== title-wrapper end ========== -->
+
+<!-- ========== tables-wrapper start ========== -->
+<div class="tables-wrapper">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card-style settings-card-1 mb-30">
+                <div class="title mb-30 d-flex justify-content-between align-items-center">
+                    <h6>My Profile</h6>
+                    <button class="btn btn-primary">Complete Profile</button>
+                </div>
+                <div class="profile-info">
+                    <div class="d-flex align-items-center mb-30">
+                        <div class="profile-image">
+                            <img src="{% static 'images/profile/profile-1.png' %}" alt="" />
+                            <div class="update-image">
+                                <input type="file" />
+                                <label for=""><i class="lni lni-cloud-upload"></i></label>
+                            </div>
+                        </div>
+                        <div class="profile-meta">
+                            <h5 class="text-bold text-dark mb-10">{{ employee.first_name }} {{ employee.last_name }}
+                            </h5>
+                            <p class="text-sm text-gray">Designation</p>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th class="lead-info">
+                                        <h6>ID</h6>
+                                    </th>
+                                    <th class="lead-info">
+                                        <h6>Name</h6>
+                                    </th>
+                                    <th class="lead-info">
+                                        <h6>Phone</h6>
+                                    </th>
+                                    <th class="lead-info">
+                                        <h6>Email</h6>
+                                    </th>
+
+                                </tr>
+                                <!-- end table row-->
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="min-width">
+                                        <p>{{ employee.employee_ID }}</p>
+                                    </td>
+                                    <td class="min-width">
+                                        <p>{{ employee.first_name }} {{ employee.last_name }}</p>
+                                    </td>
+                                    <td class="min-width">
+                                        <p>{{ employee.phone }}</p>
+                                    </td>
+                                    <td class="min-width">
+                                        <p>{{ employee.email }}</p>
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+                                    <th class="lead-info">
+                                        <h6>DOB</h6>
+                                    </th>
+                                    <th class="lead-info">
+                                        <h6>Department</h6>
+                                    </th>
+                                    <th colspan="2" class="lead-info">
+                                        <h6>Address</h6>
+                                    </th>
+
+                                </tr>
+
+                                <tr>
+                                    <td class="min-width">
+                                        <p>{{ employee.dob }}</p>
+                                    </td>
+                                    <td class="min-width">
+                                        <p>{{ employee.department }}</p>
+                                    </td>
+                                    <td colspan="2" class="min-width">
+                                        <p>{{ employee.address }}</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <!-- end table -->
+                    </div>
+
+                </div>
+            </div>
+            <!-- end card -->
+        </div>
+        <!-- end col -->
+    </div>
+    <!-- end row -->
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card-style settings-card-1 mb-30">
+                <div class="title mb-30 d-flex justify-content-between align-items-center">
+                    <h6>Leaves</h6>
+                    <a href="/apply-leave">
+                        <button class="btn btn-primary">
+                            <i class="lni lni-circle-plus"></i>
+                            Apply Leave
+                        </button>
+                    </a>
+                </div>
+                <div class="table-wrapper table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th class="lead-info">
+                                    <h6>No. of Leaves</h6>
+                                </th>
+                                <th class="lead-info">
+                                    <h6>Start Date</h6>
+                                </th>
+                                <th class="lead-info">
+                                    <h6>End Date</h6>
+                                </th>
+                                <th class="lead-info">
+                                    <h6>Leave Type</h6>
+                                </th>
+                                <th class="lead-info">
+                                    <h6>Status</h6>
+                                </th>
+                                <th class="lead-info">
+                                    <h6>Note</h6>
+                                </th>
+                            </tr>
+                            <!-- end table row-->
+                        </thead>
+                        <tbody>
+                            {% for leave in leaves %}
+                            <tr>
+                                <td class="min-width">
+                                    <p>{{leave.num_leaves}}</p>
+                                </td>
+                                <td class="min-width">
+                                    <p>{{leave.start_date}}</p>
+                                </td>
+                                <td class="min-width">
+                                    <p>{{leave.end_date}}</p>
+                                </td>
+                                <td class="min-width">
+                                    <p>{{leave.leave_type}}</p>
+                                </td>
+                                <td class="min-width">
+                                    {% if leave.status == "Approved" %}
+                                    <span class="status-btn success-btn">Approved</span>
+                                    {% elif leave.status == "Declined" %}
+                                    <span class="status-btn close-btn">Declined</span>
+                                    {% else %}
+                                    <span class="status-btn warning-btn">Pending</span>
+                                    {% endif %}
+                                </td>
+                                <td class="min-width">
+                                    <p>{{leave.note}}</p>
+                                </td>
+
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <!-- end table -->
+                </div>
+            </div>
+            <!-- end card -->
+        </div>
+        <!-- end col -->
+    </div>
+    <!-- end row -->
+
+</div>
+<!-- ========== tables-wrapper end ========== -->
+{% endblock %}

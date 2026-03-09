@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block 'title' %}
+Update leave request | ELMS
+{% endblock %}
+
+{% block 'content' %}
+<!-- ========== title-wrapper start ========== -->
+<div class="title-wrapper pt-30">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <div class="title">
+                <h2>Update leave request</h2>
+            </div>
+        </div>
+        <!-- end col -->
+        <div class="col-md-6">
+            <div class="breadcrumb-wrapper">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="#0">Dashboard</a>
+                        </li>
+                        <li class="breadcrumb-item" aria-current="page">
+                            Employees
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">
+                            Add new
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+        <!-- end col -->
+    </div>
+    <!-- end row -->
+</div>
+<!-- ========== title-wrapper end ========== -->
+
+<!-- ========== tables-wrapper start ========== -->
+<div class="tables-wrapper">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card-style mb-30">
+                <div class="table-wrapper table-responsive my-4">
+                    <form action="" method="post">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="select-style-1">
+                                    <label>Update leave status</label>
+                                    <div class="select-position">
+                                        <select name="leave_status">
+                                            <option value="">Select Leave type</option>
+                                            <option value="Approved">Approved</option>
+                                            <option value="Declined">Declined</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                <input class="main-btn btn-hover" type="submit" value="Apply">
+                            
+                    </form>
+                </div>
+            </div>
+            <!-- end card -->
+        </div>
+        <!-- end col -->
+    </div>
+    <!-- end row -->
+
+    <!-- end row -->
+</div>
+<!-- ========== tables-wrapper end ========== -->
+{% endblock %}

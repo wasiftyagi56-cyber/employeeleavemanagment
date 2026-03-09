@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block 'title' %}
+Update Employee | ELMS
+{% endblock %}
+
+{% block 'content' %}
+<!-- ========== title-wrapper start ========== -->
+<div class="title-wrapper pt-30">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <div class="title">
+                <h2>Update</h2>
+            </div>
+        </div>
+        <!-- end col -->
+        <div class="col-md-6">
+            <div class="breadcrumb-wrapper">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="#0">Dashboard</a>
+                        </li>
+                        <li class="breadcrumb-item" aria-current="page">
+                            Employees
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">
+                            Update
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+        <!-- end col -->
+    </div>
+    <!-- end row -->
+</div>
+<!-- ========== title-wrapper end ========== -->
+
+<!-- ========== tables-wrapper start ========== -->
+<div class="tables-wrapper">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card-style mb-30">
+                <a href="/employees">
+                    <button class="main-btn primary-btn btn-hover">
+                        <i class="lni lni-chevron-left"></i> Back to Employees
+                    </button>
+                </a>
+                <div class="table-wrapper table-responsive my-4">
+                    <form action="" method="post">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="input-style-1">
+                                    <label>First Name</label>
+                                    <input type="text" placeholder="First Name" value="{{employee.first_name}}"
+                                        name="first_name" />
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="input-style-1">
+                                    <label>Last Name</label>
+                                    <input type="text" placeholder="Last Name" value="{{employee.last_name}}"
+                                        name="last_name" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="input-style-1">
+                                    <label>Employee ID</label>
+                                    <input type="text" placeholder="Employee ID" name="employee_id"
+                                        value="{{employee.employee_ID}}" />
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="select-style-1">
+                                    <label>Department</label>
+                                    <div class="select-position">
+                                        <select name="department">
+                                            <option value="">Select category</option>
+                                            <option value="IT">IT</option>
+                                            <option value="Sales">Sales</option>
+                                            <option value="HR">HR</option>
+                                            <option value="Finance">Finance</option>
+                                            <option value="Legal">Legal</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-4">
+                                <div class="input-style-1">
+                                    <label>Email</label>
+                                    <input type="email" placeholder="Email" name="email" value="{{employee.email}}" />
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="input-style-1">
+                                    <label>Phone No.</label>
+                                    <input type="number" placeholder="Phone No." name="phone"
+                                        value="{{employee.phone}}" />
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="input-style-1">
+                                    <label>Date of Birth</label>
+                                    <input type="date" name="dob" value="{{employee.dob}}" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="input-style-1">
+                                    <label>Address</label>
+                                    <textarea placeholder="Address" rows="5"
+                                        name="address">{{employee.address}}</textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <input class="main-btn btn-hover" type="submit" value="Update">
+                    </form>
+                </div>
+            </div>
+            <!-- end card -->
+        </div>
+        <!-- end col -->
+    </div>
+    <!-- end row -->
+
+    <!-- end row -->
+</div>
+<!-- ========== tables-wrapper end ========== -->
+{% endblock %}

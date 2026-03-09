@@ -1,0 +1,17 @@
+Employees Leave Management System
+
+Employees (Register, Login, Dashboard => Personal details | Leaves)
+Admin (Login ->  (Personal details) | Leaves)
+
+
+Employees > (Image) First name, Last name, Employee ID, Date Of Birth, Phone Number, Email, Address, Department 
+
+Admin : Employees 
+
+
+Modules left (as of 30/Dec/2025):
+1. User complete profile
+2. User view leaves 
+3. User apply leaves 
+4. Admin view requests
+5. Admin modify requests

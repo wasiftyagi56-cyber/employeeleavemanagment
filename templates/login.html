@@ -1,0 +1,39 @@
+{% extends 'login-base.html' %}
+{% load static %}
+
+{% block 'title' %}
+Login here | ELMS
+{% endblock %}
+
+{% block 'content' %}
+<!-- ========== title-wrapper start ========== -->
+<div class="title-wrapper pt-30">
+
+    <h2 class="my-5 section-title">Please Login...</h2>
+
+    {% for message in messages %}
+    <p class="my-4 text-danger">{{message}}</p>
+    {% endfor %}
+
+    <form action="" method="post">
+        {% csrf_token %}
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="input-style-1">
+                    <label>Username</label>
+                    <input type="text" placeholder="Username" name="username" />
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="input-style-1">
+                    <label>Password</label>
+                    <input type="password" placeholder="Password" name="password" />
+                </div>
+            </div>
+        </div>
+        <input class="main-btn primary-btn btn-hover" type="submit" value="Login">
+        <p class="my-2">Don't have an account? <a href="/signup">register</a> here</p>
+    </form>
+</div>
+
+{% endblock %}

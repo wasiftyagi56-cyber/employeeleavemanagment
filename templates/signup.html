@@ -1,0 +1,68 @@
+{% extends 'login-base.html' %}
+{% load static %}
+
+{% block 'title' %}
+Register here | ELMS
+{% endblock %}
+
+{% block 'content' %}
+<!-- ========== title-wrapper start ========== -->
+<div class="title-wrapper pt-30">
+    <h2 class="my-5 section-title">Register here...</h2>
+
+    {% for message in messages %}
+    <p class="my-4 text-danger">{{message}}</p>
+    {% endfor %}
+
+    <form action="" method="post">
+        {% csrf_token %}
+        <div class="row">
+            <div class="col-lg-4">
+                <div class="input-style-1">
+                    <label>First Name</label>
+                    <input type="text" placeholder="First Name" name="first_name" />
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="input-style-1">
+                    <label>Last Name</label>
+                    <input type="text" placeholder="Last Name" name="last_name" />
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="input-style-1">
+                    <label>Email</label>
+                    <input type="email" placeholder="Email" name="email" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-4">
+                <div class="input-style-1">
+                    <label>Username</label>
+                    <input type="text" placeholder="Username" name="username" />
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="input-style-1">
+                    <label>Password</label>
+                    <input type="password" placeholder="Password" name="password" />
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="input-style-1">
+                    <label>Confirm password</label>
+                    <input type="password" placeholder="Confirm password" name="conf_password" />
+                </div>
+            </div>
+        </div>
+        <input class="main-btn primary-btn btn-hover" type="submit" value="Create Account">
+        <p class="my-2">Already have an account? Please <a href="/login">login</a> here</p>
+
+    </form>
+</div>
+
+{% endblock %}
+
+<img src="https://ik.imagekit.io/trainingbasket1/Webflow/Testimonial/Training-Basket-Google-Review-Testimonials.png" alt="" width="100%
+">
